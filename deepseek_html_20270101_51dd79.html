@@ -1,0 +1,668 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Digital Communication - Exam Prep & MCQ Checklist</title>
+<style>
+  :root {
+    --primary: #1a56db;
+    --primary-dark: #1e40af;
+    --success: #10b981;
+    --success-bg: #d1fae5;
+    --danger: #ef4444;
+    --danger-bg: #fee2e2;
+    --bg: #f4f6f9;
+    --card: #ffffff;
+    --text: #1f2937;
+    --muted: #6b7280;
+    --border: #e5e7eb;
+  }
+
+  * { box-sizing: border-box; }
+  body {
+    font-family: 'Segoe UI', Arial, sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    margin: 0;
+    padding: 20px;
+    line-height: 1.6;
+  }
+
+  h1 { color: var(--primary); text-align: center; margin-bottom: 5px; font-size: 1.8rem; }
+  .subtitle { text-align: center; color: var(--muted); margin-bottom: 20px; font-size: 0.95rem; }
+
+  /* Navigation Tabs */
+  .nav-tabs {
+    display: flex;
+    justify-content: center;
+    gap: 10px;
+    margin-bottom: 20px;
+    flex-wrap: wrap;
+  }
+  .tab-btn {
+    padding: 12px 24px;
+    font-size: 1rem;
+    font-weight: bold;
+    border: 2px solid var(--primary);
+    background: #fff;
+    color: var(--primary);
+    border-radius: 8px;
+    cursor: pointer;
+    transition: all 0.2s;
+  }
+  .tab-btn.active, .tab-btn:hover {
+    background: var(--primary);
+    color: #fff;
+  }
+
+  /* Controls */
+  .controls {
+    max-width: 900px;
+    margin: 0 auto 15px;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    justify-content: center;
+  }
+  input[type="text"] {
+    padding: 10px 14px;
+    font-size: 14px;
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    flex: 1;
+    min-width: 220px;
+  }
+  button.ctrl-btn {
+    padding: 10px 14px;
+    font-size: 14px;
+    border: 1px solid var(--border);
+    background: #fff;
+    border-radius: 6px;
+    cursor: pointer;
+    font-weight: 600;
+    transition: all 0.2s;
+  }
+  button.ctrl-btn:hover { background: #e5e7eb; }
+  button.ctrl-btn.active {
+    background: var(--primary);
+    color: #fff;
+    border-color: var(--primary);
+  }
+
+  .stats {
+    text-align: center;
+    margin-bottom: 20px;
+    font-size: 14px;
+    color: var(--muted);
+    font-weight: 600;
+  }
+
+  /* Cards */
+  .card {
+    background: var(--card);
+    max-width: 900px;
+    margin: 0 auto 14px;
+    padding: 18px;
+    border-radius: 10px;
+    border: 1px solid var(--border);
+    box-shadow: 0 1px 3px rgba(0,0,0,0.04);
+  }
+  .badge {
+    display: inline-block;
+    background: #e5e7eb;
+    color: #374151;
+    font-size: 12px;
+    font-weight: bold;
+    padding: 2px 10px;
+    border-radius: 20px;
+    margin-bottom: 8px;
+  }
+  .q {
+    font-weight: bold;
+    font-size: 16px;
+    margin-bottom: 10px;
+    color: #111827;
+  }
+  .a {
+    display: none;
+    margin-top: 12px;
+    padding-top: 12px;
+    border-top: 1px dashed var(--border);
+    line-height: 1.6;
+    color: #374151;
+  }
+  .a.show { display: block; }
+
+  .btn-toggle {
+    background: var(--primary);
+    color: #fff;
+    border: none;
+    padding: 8px 14px;
+    border-radius: 6px;
+    cursor: pointer;
+    font-size: 13px;
+    font-weight: 600;
+  }
+  .btn-toggle:hover { background: var(--primary-dark); }
+
+  /* MCQ Specific Styles */
+  .mcq-card {
+    position: relative;
+    border-left: 5px solid var(--primary);
+  }
+  .mcq-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 10px;
+    margin-bottom: 12px;
+  }
+  .mcq-check {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 13px;
+    font-weight: bold;
+    color: var(--muted);
+    cursor: pointer;
+    background: #f9fafb;
+    padding: 5px 10px;
+    border-radius: 6px;
+    border: 1px solid var(--border);
+    user-select: none;
+  }
+  .mcq-check input {
+    cursor: pointer;
+    width: 16px;
+    height: 16px;
+  }
+  .options {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    margin-top: 10px;
+  }
+  .option {
+    padding: 10px 14px;
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    cursor: pointer;
+    background: #fff;
+    transition: all 0.15s;
+    font-size: 15px;
+    text-align: left;
+    color: var(--text);
+    font-family: inherit;
+  }
+  .option:hover:not(.disabled) {
+    border-color: var(--primary);
+    background: #eff6ff;
+  }
+  .option.correct {
+    background: var(--success-bg);
+    border-color: var(--success);
+    color: #065f46;
+    font-weight: bold;
+  }
+  .option.wrong {
+    background: var(--danger-bg);
+    border-color: var(--danger);
+    color: #991b1b;
+    text-decoration: line-through;
+  }
+  .option.disabled {
+    cursor: default;
+  }
+  .explanation {
+    display: none;
+    margin-top: 12px;
+    padding: 10px;
+    background: #f3f4f6;
+    border-radius: 6px;
+    font-size: 14px;
+    color: #374151;
+    border-left: 3px solid var(--primary);
+  }
+  .explanation.show { display: block; }
+
+  .mastered-card {
+    background: #f0fdf4;
+    border-color: #bbf7d0;
+  }
+
+  .hidden { display: none !important; }
+
+  @media (max-width: 600px) {
+    body { padding: 12px; }
+    h1 { font-size: 1.4rem; }
+    .mcq-header { flex-direction: column; }
+  }
+</style>
+</head>
+<body>
+
+<h1>🎓 Digital Communication Exam Prep</h1>
+<p class="subtitle">Complete Theory Question Bank (110 Qs) + Interactive MCQ Checklist (60 Qs)</p>
+
+<div class="nav-tabs">
+  <button class="tab-btn active" id="tabTheory" onclick="switchTab('theory')">📖 Theory Q&A (110)</button>
+  <button class="tab-btn" id="tabMcq" onclick="switchTab('mcq')">✅ MCQ Checklist (60)</button>
+</div>
+
+<!-- ================= THEORY SECTION ================= -->
+<div id="theorySection">
+  <div class="controls">
+    <input type="text" id="theorySearch" placeholder="🔍 Search theory questions...">
+    <button class="ctrl-btn unit-theory-btn active" data-unit="all">All Units</button>
+    <button class="ctrl-btn unit-theory-btn" data-unit="Unit I">Unit I</button>
+    <button class="ctrl-btn unit-theory-btn" data-unit="Unit II">Unit II</button>
+    <button class="ctrl-btn unit-theory-btn" data-unit="Unit III">Unit III</button>
+    <button class="ctrl-btn" id="showAllTheory">Show All Answers</button>
+  </div>
+  <div class="stats" id="theoryStats">Total Questions: 110</div>
+  <div id="theoryList"></div>
+</div>
+
+<!-- ================= MCQ SECTION ================= -->
+<div id="mcqSection" class="hidden">
+  <div class="controls">
+    <input type="text" id="mcqSearch" placeholder="🔍 Search MCQ questions...">
+    <button class="ctrl-btn unit-mcq-btn active" data-unit="all">All Units</button>
+    <button class="ctrl-btn unit-mcq-btn" data-unit="Unit I">Unit I</button>
+    <button class="ctrl-btn unit-mcq-btn" data-unit="Unit II">Unit II</button>
+    <button class="ctrl-btn unit-mcq-btn" data-unit="Unit III">Unit III</button>
+    <button class="ctrl-btn" id="resetMcq">🔄 Reset Progress</button>
+  </div>
+  <div class="stats" id="mcqStats">Score: 0 / 0 | Checked: 0 / 60</div>
+  <div id="mcqList"></div>
+</div>
+
+<script>
+// ================= THEORY DATA =================
+var theoryData = [
+  {u:"Unit I", q:"Define communication and explain the communication process.", a:"Communication is the process of exchanging information between a sender and receiver. Components: Sender, Encoding, Message, Channel, Receiver, Decoding, Feedback, and Noise."},
+  {u:"Unit I", q:"What is effective communication?", a:"When the intended message is transmitted accurately, received clearly, understood in context, and elicits the desired response."},
+  {u:"Unit I", q:"State five key components of the communication process.", a:"1. Sender, 2. Message, 3. Channel, 4. Receiver, 5. Feedback."},
+  {u:"Unit I", q:"Differentiate between verbal and non-verbal communication.", a:"Verbal uses words (spoken/written). Non-verbal uses body language, facial expressions, tone, gestures without words."},
+  {u:"Unit I", q:"What is formal communication? Give two digital examples.", a:"Official communication following hierarchies. Examples: company emails, formal video conferences."},
+  {u:"Unit I", q:"What is informal communication? Give examples.", a:"Casual unofficial exchange. Examples: WhatsApp group chats among colleagues, casual Slack messages."},
+  {u:"Unit I", q:"Why is effective communication important in personal life?", a:"1. Relationship building, 2. Conflict resolution, 3. Emotional well-being."},
+  {u:"Unit I", q:"Why is effective communication critical in professional life?", a:"1. Team collaboration, 2. Decision-making, 3. Productivity, 4. Client satisfaction and reputation."},
+  {u:"Unit I", q:"What is noise in communication? Give digital examples.", a:"Any barrier distorting a message. Digital examples: poor internet, notifications, spam emails, typos."},
+  {u:"Unit I", q:"Distinguish between interpersonal and intrapersonal communication.", a:"Intrapersonal is self-talk within one person. Interpersonal is exchange between two or more people."},
+  {u:"Unit I", q:"What is the role of feedback in effective communication?", a:"Feedback closes the loop, confirms understanding, and allows clarification."},
+  {u:"Unit I", q:"How does digital communication differ from traditional communication?", a:"Digital is instant, global, multimedia-rich, asynchronous. Traditional is slower, localized, paper-based."},
+  {u:"Unit I", q:"What is emotional intelligence in communication?", a:"Ability to recognize, understand, and manage emotions of self and others for empathy and self-control."},
+  {u:"Unit I", q:"List four barriers to effective communication.", a:"1. Physical/environmental, 2. Semantic (jargon), 3. Psychological (stress/prejudice), 4. Cultural/organizational."},
+  {u:"Unit I", q:"Why is active listening essential?", a:"It ensures full concentration, understanding, and prevents misunderstandings."},
+  {u:"Unit I", q:"Define an email and its primary business purpose.", a:"Digital messaging over internet. Purpose: official, documented, traceable professional correspondence."},
+  {u:"Unit I", q:"What are essential components of an effective email?", a:"Recipient, clear subject line, salutation, structured body, call to action, sign-off, signature."},
+  {u:"Unit I", q:"How should a Subject Line be written?", a:"Concise (6-10 words), specific, informative about the email's purpose."},
+  {u:"Unit I", q:"What is the CC field and when is it used?", a:"Carbon Copy. Used to keep people informed when no direct action is required."},
+  {u:"Unit I", q:"What is the BCC field and why is it used?", a:"Blind Carbon Copy. Sends copy without revealing addresses to other recipients for privacy."},
+  {u:"Unit I", q:"Differentiate between Reply and Reply All.", a:"Reply goes only to sender. Reply All goes to sender plus everyone in To/CC."},
+  {u:"Unit I", q:"Explain the importance of email etiquette.", a:"Ensures clear, respectful, efficient communication, protects reputation, prevents legal issues."},
+  {u:"Unit I", q:"List five golden rules of email etiquette.", a:"1. Proofread, 2. No ALL CAPS, 3. Professional salutation, 4. Reply within 24-48 hrs, 5. Name attachments properly."},
+  {u:"Unit I", q:"How do you handle tone in an email?", a:"Be neutral, polite, professional. Avoid sarcasm and emoticons in formal emails."},
+  {u:"Unit I", q:"What is a professional email signature?", a:"Automated block with name, job title, company, phone, and professional links."},
+  {u:"Unit I", q:"Why limit email length and use bullet points?", a:"Increases readability, highlights action items, ensures main message is not lost."},
+  {u:"Unit I", q:"How to manage an email inbox efficiently?", a:"Use folders/labels, unsubscribe spam, archive completed threads, check at intervals."},
+  {u:"Unit I", q:"When is it inappropriate to send an email?", a:"Urgent, sensitive, emotionally charged, or confidential matters."},
+  {u:"Unit I", q:"What is a follow-up email?", a:"Polite reminder sent after an interval if no response, or summarizing meeting action items."},
+  {u:"Unit I", q:"Why check attachments before sending?", a:"To avoid forgetting files or attaching wrong versions."},
+  {u:"Unit I", q:"What is phishing and how to avoid it?", a:"Fraudulent emails stealing data. Avoid by checking sender domains and not clicking suspicious links."},
+  {u:"Unit I", q:"Define Netiquette in email communication.", a:"Courteous online behavior: respect time, no chain letters, ask permission before sharing contacts."},
+  {u:"Unit I", q:"Name five categories of digital communication tools.", a:"Email, Instant Messaging, Video Conferencing, Social Media, Project Collaboration tools."},
+  {u:"Unit I", q:"What is Instant Messaging and its business use?", a:"Real-time text chat. Used for quick updates, team coordination, client queries."},
+  {u:"Unit I", q:"What is cloud-based collaboration?", a:"Working on documents stored remotely where multiple users edit simultaneously in real time."},
+  {u:"Unit I", q:"Two advantages and two disadvantages of digital communication.", a:"Advantages: speed, cost-effective. Disadvantages: information overload, cybersecurity risks."},
+  {u:"Unit I", q:"How has digital era changed workplace communication?", a:"Enabled remote/hybrid work, flattened hierarchies, increased reliance on data-rich media."},
+  {u:"Unit I", q:"What is the digital divide?", a:"Gap between those with access to modern digital tools and those without."},
+  {u:"Unit I", q:"Why is cybersecurity important in digital communication?", a:"Channels are vulnerable to breaches and hacking; need strong passwords and encryption."},
+  {u:"Unit I", q:"Explain synchronous vs asynchronous communication.", a:"Synchronous is real-time (calls). Asynchronous is at different times (email, recorded videos)."},
+
+  {u:"Unit II", q:"Define video conferencing.", a:"Live interactive visual and audio session between two or more people in different locations via internet."},
+  {u:"Unit II", q:"Define a webinar.", a:"Web-based seminar where a presenter broadcasts to a large audience, often with Q&A and polls."},
+  {u:"Unit II", q:"Differentiate between video conferencing and webinar.", a:"Video conferencing is two-way interactive for small/medium groups. Webinar is one-to-many for large audiences with controlled interaction."},
+  {u:"Unit II", q:"List four essential features of video conferencing software.", a:"Screen sharing, mute/video toggle, chat box, virtual backgrounds/recording."},
+  {u:"Unit II", q:"What is screen sharing and when to use it?", a:"Broadcasting your screen to attendees for slides, software demos, or document review."},
+  {u:"Unit II", q:"How to prepare for a successful virtual meeting?", a:"Test internet/camera/mic, send agenda, prepare materials, join early, quiet well-lit background."},
+  {u:"Unit II", q:"What is a virtual background and why use it?", a:"Digital image/blur behind you to maintain professionalism and privacy."},
+  {u:"Unit II", q:"Why mute microphone during virtual meetings?", a:"To eliminate background noise and echo disrupting the speaker."},
+  {u:"Unit II", q:"What is the role of a meeting moderator/host?", a:"Manages tech, admits participants, controls permissions, facilitates agenda and timekeeping."},
+  {u:"Unit II", q:"How to engage participants in an online webinar?", a:"Use live polls, Q&A boxes, quizzes, chat prompts, breakout rooms, direct questions."},
+  {u:"Unit II", q:"What are breakout rooms?", a:"Virtual sub-rooms splitting participants into smaller groups for focused discussion."},
+  {u:"Unit II", q:"What is a webinar call to action (CTA)?", a:"Prompt at the end asking participants to sign up, fill feedback, or book consultation."},
+  {u:"Unit II", q:"List five tips for effective virtual presentation skills.", a:"Look at camera, speak clearly, minimal text slides, good posture, pause for questions."},
+  {u:"Unit II", q:"Why look at camera during video call?", a:"Simulates eye contact, builds trust and engagement."},
+  {u:"Unit II", q:"What is the rule of 10 for presentation slides?", a:"Max 10 lines, 10 words per line, 10-point font or larger."},
+  {u:"Unit II", q:"How to handle technical difficulties during live session?", a:"Stay calm, inform via chat, have backup dial-in, pre-record critical parts, use co-host."},
+  {u:"Unit II", q:"What is a hybrid meeting?", a:"Some participants physically present, others join remotely via video."},
+  {u:"Unit II", q:"Three benefits of video conferencing.", a:"Reduces travel costs, enables global collaboration, shortens meeting cycles."},
+  {u:"Unit II", q:"Three challenges of video conferencing.", a:"Zoom fatigue, poor network lag, difficulty reading non-verbal cues."},
+  {u:"Unit II", q:"What is Zoom fatigue and how to mitigate it?", a:"Exhaustion from prolonged video calls. Mitigate with shorter meetings, breaks, video off occasionally."},
+  {u:"Unit II", q:"How to dress for a video conference?", a:"Neat professional attire, avoid busy patterns like stripes/checks."},
+  {u:"Unit II", q:"What is lighting etiquette for video calls?", a:"Light source in front facing camera; avoid bright window behind causing shadows."},
+  {u:"Unit II", q:"Importance of post-webinar follow-up.", a:"Send thank-you emails, share recordings, analyze attendance/feedback metrics."},
+  {u:"Unit II", q:"Role of co-host in a webinar.", a:"Manages chat, admits participants, monitors audio, organizes Q&A."},
+  {u:"Unit II", q:"How to manage time during a webinar?", a:"Timed agenda, 75% content and 25% Q&A, visible timer, designated timekeeper."},
+  {u:"Unit II", q:"What is webinar engagement rate?", a:"Metric of active participation (polls, questions) indicating content relevance."},
+  {u:"Unit II", q:"Why is an agenda essential for virtual meetings?", a:"Keeps meeting focused, sets expectations, prevents time-wasting."},
+  {u:"Unit II", q:"Etiquette for leaving a video call early.", a:"Inform host beforehand or via chat, politely excuse, leave quietly."},
+  {u:"Unit II", q:"How to deal with unresponsive audience in virtual session?", a:"Ask direct questions, use polls, call participants by name, share relatable stories."},
+  {u:"Unit II", q:"Importance of body language in video conferencing.", a:"Nodding, smiling, leaning forward, hand gestures convey attentiveness."},
+
+  {u:"Unit III", q:"What is a digital platform?", a:"Online infrastructure enabling users to connect, interact, share content, and transact."},
+  {u:"Unit III", q:"Primary purpose of Instagram in content creation.", a:"Visual-first platform for photos, Reels, Stories for brand building and influencer marketing."},
+  {u:"Unit III", q:"How is Facebook used for business communication?", a:"Community building, targeted ads, live events, business pages for customer service."},
+  {u:"Unit III", q:"Role of WhatsApp in personal and professional communication.", a:"Instant encrypted messaging, group coordination, WhatsApp Business for support/catalog."},
+  {u:"Unit III", q:"Differentiate static post vs Story or Reel.", a:"Static post is permanent. Story disappears in 24hrs. Reel is short video with algorithmic reach."},
+  {u:"Unit III", q:"What is a hashtag and how does it help?", a:"Clickable #keyword categorizing content to increase discoverability in search feeds."},
+  {u:"Unit III", q:"Define User-Generated Content (UGC).", a:"Content created by customers/fans about a brand, trusted as social proof."},
+  {u:"Unit III", q:"What is an AI chatbot?", a:"Software simulating human conversation via AI/NLP to answer queries and automate tasks."},
+  {u:"Unit III", q:"Three ways AI chatbots are used for content creation.", a:"Generating draft copy/captions, suggesting hashtags/titles, brainstorming scripts."},
+  {u:"Unit III", q:"Advantages of AI chatbots for customer engagement.", a:"24/7 availability, instant response, handles multiple queries, reduces human workload."},
+  {u:"Unit III", q:"Limitations of relying on AI chatbots.", a:"Lack of empathy, risk of incorrect info, cannot handle complex complaints, privacy concerns."},
+  {u:"Unit III", q:"How can AI tools assist in content ideation?", a:"Generate outlines, analyze trends, rewrite for tone, translate languages."},
+  {u:"Unit III", q:"What is content creation and its key steps?", a:"Producing valuable material. Steps: Research, ideation, scripting, production, editing, publishing, analysis."},
+  {u:"Unit III", q:"Why is visual consistency important on digital platforms?", a:"Builds brand recognition, looks professional, makes feed cohesive and trustworthy."},
+  {u:"Unit III", q:"What is a Call to Action (CTA) in social media?", a:"Prompt encouraging viewer to comment, shop, click link, or share."},
+  {u:"Unit III", q:"What is an algorithm in social media?", a:"Rules determining which content is shown based on engagement, relevance, timeliness."},
+  {u:"Unit III", q:"How to measure success of digital content?", a:"Reach, impressions, engagement rate, CTR, conversion rate, follower growth."},
+  {u:"Unit III", q:"What is influencer marketing?", a:"Partnering with online personalities to promote products to their engaged audience."},
+  {u:"Unit III", q:"Ethical considerations in content creation.", a:"Avoid plagiarism, disclose sponsorships, respect copyright, no misinformation, protect privacy."},
+  {u:"Unit III", q:"Explain digital footprint.", a:"Trail of data left by online activity impacting reputation; post responsibly."},
+  {u:"Unit III", q:"What is virtual networking?", a:"Building professional relationships online using digital platforms and video tools."},
+  {u:"Unit III", q:"Why is LinkedIn premier for professional networking?", a:"Purpose-built for career development, recruitment, thought leadership, and skill-based connections."},
+  {u:"Unit III", q:"What is a LinkedIn headline and how to write it?", a:"Short text under name; should be a value proposition, not just job title."},
+  {u:"Unit III", q:"What makes an effective LinkedIn summary?", a:"Compelling narrative of journey, achievements, skills, goals, in first-person."},
+  {u:"Unit III", q:"Purpose of a LinkedIn connection request?", a:"Establish professional relationship; ideally includes personalized note."},
+  {u:"Unit III", q:"List five networking strategies on professional platforms.", a:"Optimize profile, share content, engage in comments, join groups, personalize connection requests."},
+  {u:"Unit III", q:"Differentiate Connections vs Followers on LinkedIn.", a:"Connections are mutual accepted relationships. Followers see public updates without mutuality."},
+  {u:"Unit III", q:"What is thought leadership on LinkedIn?", a:"Sharing original insights and expertise to establish credibility and attract opportunities."},
+  {u:"Unit III", q:"Why is commenting more valuable than liking?", a:"Shows active involvement, adds value, increases visibility to poster's network."},
+  {u:"Unit III", q:"What is a cold message and how to make it effective?", a:"Message to a stranger; explain who you are, why reaching out, be concise, ask clear question."},
+  {u:"Unit III", q:"What are LinkedIn endorsements and recommendations?", a:"Endorsements are skill clicks; Recommendations are written testimonials."},
+  {u:"Unit III", q:"What is a LinkedIn company page used for?", a:"Showcase brand identity, post jobs, share updates, interact with customers."},
+  {u:"Unit III", q:"How does virtual networking differ from traditional?", a:"Virtual is borderless, time-efficient, text/content-based; traditional requires physical presence and travel."},
+  {u:"Unit III", q:"What are the 4 Cs of professional networking?", a:"Connections, Conversations, Consistency, Contribution."},
+  {u:"Unit III", q:"How to follow up after virtual networking event?", a:"Send personalized thank-you within 24hrs, reference conversation, connect on LinkedIn."},
+  {u:"Unit III", q:"What is an elevator pitch in virtual networking?", a:"30-60 second summary of who you are, what you do, and value offered."},
+  {u:"Unit III", q:"Why maintain professional image on LinkedIn?", a:"Recruiters search profiles; clean profile builds credibility, unprofessional content ruins prospects."},
+  {u:"Unit III", q:"How to use LinkedIn to research a company?", a:"Follow company page, check employee profiles, read news, see alumni connections."},
+  {u:"Unit III", q:"What is the Alumni tool on LinkedIn?", a:"Finds people from your university at target companies for warm connection requests."},
+  {u:"Unit III", q:"Future trend of AI in virtual networking and LinkedIn.", a:"AI will assist profile optimization, message drafting, job matching, and networking suggestions."}
+];
+
+// ================= MCQ DATA (60 Questions) =================
+var mcqData = [
+  // Unit I MCQs
+  {u:"Unit I", q:"Which of the following is NOT a component of the communication process?", opts:["Sender", "Encoding", "Algorithm", "Feedback"], ans:2, exp:"Algorithm is a social media concept, not a core element of the communication process."},
+  {u:"Unit I", q:"What does 'noise' mean in communication?", a:"", opts:["Loud background music", "Any barrier that distorts the message", "A type of email", "Positive feedback"], ans:1, exp:"Noise refers to any interference or barrier that distorts or interrupts message transmission."},
+  {u:"Unit I", q:"Which communication type uses body language and facial expressions?", opts:["Verbal", "Non-verbal", "Written", "Formal"], ans:1, exp:"Non-verbal communication relies on gestures, posture, and facial expressions without words."},
+  {u:"Unit I", q:"What does CC stand for in email?", opts:["Carbon Copy", "Customer Contact", "Clear Communication", "Central Copy"], ans:0, exp:"CC stands for Carbon Copy, used to keep others informed without requiring action."},
+  {u:"Unit I", q:"Which field hides recipient addresses from others?", opts:["CC", "BCC", "To", "Subject"], ans:1, exp:"BCC (Blind Carbon Copy) hides email addresses for privacy."},
+  {u:"Unit I", q:"What is the ideal length for an email subject line?", opts:["1-2 words", "6-10 words, specific", "20-30 words", "A full paragraph"], ans:1, exp:"Subject lines should be concise (6-10 words) and specific to the email's purpose."},
+  {u:"Unit I", q:"Using ALL CAPS in an email is considered:", opts:["Professional", "Shouting/rude", "Efficient", "Standard practice"], ans:1, exp:"ALL CAPS is perceived as shouting and violates email etiquette."},
+  {u:"Unit I", q:"Which tool is an example of asynchronous communication?", opts:["Video call", "Phone call", "Email", "Live chat"], ans:2, exp:"Email is asynchronous because it does not require simultaneous presence."},
+  {u:"Unit I", q:"What is phishing?", opts:["A type of video conference", "Fraudulent emails stealing data", "A social media algorithm", "Cloud collaboration"], ans:1, exp:"Phishing is a cyberattack using deceptive emails to steal sensitive information."},
+  {u:"Unit I", q:"Which barrier is caused by technical jargon?", opts:["Physical", "Semantic", "Psychological", "Cultural"], ans:1, exp:"Semantic barriers arise from language differences, jargon, or unclear wording."},
+  {u:"Unit I", q:"What is emotional intelligence in communication?", opts:["Ignoring emotions", "Managing self and others' emotions", "Using emojis", "Speaking loudly"], ans:1, exp:"EI involves recognizing and managing emotions for empathy and self-control."},
+  {u:"Unit I", q:"Which is an advantage of digital communication?", opts:["Slower delivery", "Instant global reach", "Paper-based", "No internet needed"], ans:1, exp:"Digital communication offers instant, global, and cost-effective reach."},
+  {u:"Unit I", q:"What is 'Netiquette'?", opts:["Network speed", "Courteous online behavior", "A type of firewall", "Email software"], ans:1, exp:"Netiquette refers to polite and respectful behavior in online communication."},
+  {u:"Unit I", q:"What is the gap between those with and without digital access called?", opts:["Digital footprint", "Digital divide", "Digital signature", "Digital noise"], ans:1, exp:"The digital divide is the gap between individuals/communities with access to digital tools and those without."},
+  {u:"Unit I", q:"Why are follow-up emails sent?", opts:["To spam the recipient", "To politely remind about no response", "To delete old emails", "To forward chain letters"], ans:1, exp:"Follow-ups serve as polite reminders when no response is received."},
+  {u:"Unit I", q:"Which is an example of informal communication?", opts:["Official company report", "WhatsApp group chat among colleagues", "Corporate email", "Annual general meeting"], ans:1, exp:"Informal communication is casual and unofficial, like peer WhatsApp chats."},
+  {u:"Unit I", q:"What is active listening?", opts:["Just hearing words", "Full concentration and understanding", "Interrupting the speaker", "Multitasking"], ans:1, exp:"Active listening requires full concentration, understanding, and responding to the speaker."},
+  {u:"Unit I", q:"What is cloud-based collaboration?", opts:["Working on documents stored remotely simultaneously", "Sending letters via post", "Using a single computer", "Printing documents"], ans:0, exp:"Cloud collaboration allows multiple users to edit documents stored remotely in real-time."},
+  {u:"Unit I", q:"Which of the following is a barrier to effective communication?", opts:["Clear feedback", "Prejudice and stress", "Active listening", "Good network"], ans:1, exp:"Psychological barriers like stress and prejudice distort effective communication."},
+  {u:"Unit I", q:"What should a professional email signature include?", opts:["Favorite quotes", "Name, title, company, contact info", "Full resume", "Passwords"], ans:1, exp:"Signatures should contain professional contact details for easy identification."},
+
+  // Unit II MCQs
+  {u:"Unit II", q:"What is a webinar?", opts:["A physical seminar", "A web-based seminar for large audiences", "A type of email", "A social media post"], ans:1, exp:"A webinar is an online seminar broadcast to a large audience, often with Q&A."},
+  {u:"Unit II", q:"What is the main difference between video conferencing and a webinar?", opts:["Webinars are always free", "Video conferencing is two-way interactive; webinars are one-to-many", "No difference", "Webinars require no internet"], ans:1, exp:"Video conferencing allows two-way interaction; webinars are one-to-many broadcasts."},
+  {u:"Unit II", q:"Which feature splits participants into smaller groups?", opts:["Screen sharing", "Breakout rooms", "Virtual background", "Chat box"], ans:1, exp:"Breakout rooms split participants into smaller virtual sub-rooms for focused discussion."},
+  {u:"Unit II", q:"What is 'Zoom fatigue'?", opts:["Eye strain from screens", "Exhaustion from prolonged video calls", "A network error", "A presentation style"], ans:1, exp:"Zoom fatigue is physical and mental exhaustion from long video meetings."},
+  {u:"Unit II", q:"Why should you look at the camera during a video call?", opts:["To check your appearance", "To simulate eye contact and build engagement", "To improve lighting", "To reduce bandwidth"], ans:1, exp:"Looking at the camera simulates eye contact and builds trust with remote participants."},
+  {u:"Unit II", q:"What is the 'rule of 10' for slides?", opts:["Max 10 slides per presentation", "10 lines, 10 words per line, 10pt font", "10 speakers per room", "10 minutes per slide"], ans:1, exp:"The rule suggests max 10 lines, 10 words per line, and 10-point font or larger."},
+  {u:"Unit II", q:"What is a hybrid meeting?", opts:["All participants remote", "All participants in person", "Some in person, some remote", "A meeting with no agenda"], ans:2, exp:"Hybrid meetings combine physical attendees with remote video participants."},
+  {u:"Unit II", q:"Why mute the microphone during virtual meetings?", opts:["To save electricity", "To eliminate background noise", "To hide your identity", "To reduce data"], ans:1, exp:"Muting eliminates background noise and echo that disrupt the speaker."},
+  {u:"Unit II", q:"What is the role of a co-host in a webinar?", opts:["To present all slides", "To manage chat, participants, and Q&A", "To pay for the software", "To record the webinar"], ans:1, exp:"Co-hosts manage chat, admit participants, monitor audio, and organize Q&A."},
+  {u:"Unit II", q:"Which is a benefit of video conferencing?", opts:["Increases travel costs", "Enables global collaboration", "Reduces internet usage", "Eliminates meetings"], ans:1, exp:"Video conferencing enables rapid global collaboration and reduces travel costs."},
+  {u:"Unit II", q:"What is lighting etiquette for video calls?", opts:["Bright window behind you", "Light source in front facing camera", "No lighting at all", "Dark room"], ans:1, exp:"Light should face you from the front; a bright window behind causes shadows."},
+  {u:"Unit II", q:"Why is an agenda important for virtual meetings?", opts:["To make meetings longer", "To keep focused, set expectations, prevent time-wasting", "To impress the boss", "To avoid speaking"], ans:1, exp:"An agenda keeps meetings focused and ensures all topics are covered efficiently."},
+  {u:"Unit II", q:"What is a webinar CTA?", opts:["Call to Action", "Central Technical Assistant", "Conference Time Allocation", "Chat Text Analysis"], ans:0, exp:"CTA stands for Call to Action, prompting participants to take a specific action after the webinar."},
+  {u:"Unit II", q:"How can you engage webinar participants?", opts:["Talk continuously for 2 hours", "Use live polls, Q&A, and quizzes", "Ignore questions", "Turn off chat"], ans:1, exp:"Interactive tools like polls, Q&A boxes, and quizzes boost audience engagement."},
+  {u:"Unit II", q:"What is the recommended content-to-Q&A time ratio in a webinar?", opts:["100% content, 0% Q&A", "75% content, 25% Q&A", "50% content, 50% Q&A", "10% content, 90% Q&A"], ans:1, exp:"Allocating 75% to content and 25% to Q&A is a common best practice."},
+  {u:"Unit II", q:"What should you do if technical difficulties occur during a live session?", opts:["Panic and end the meeting", "Stay calm, inform via chat, use backup", "Blame the audience", "Ignore it"], ans:1, exp:"Stay calm, inform participants via chat, and use backup plans like dial-in or recordings."},
+  {u:"Unit II", q:"Which is a challenge of video conferencing?", opts:["Reduced travel", "Zoom fatigue and poor network", "Global reach", "Cost savings"], ans:1, exp:"Zoom fatigue and network lag are common challenges of video conferencing."},
+  {u:"Unit II", q:"What is a virtual background?", opts:["A physical backdrop", "A digital image or blur behind you", "A type of microphone", "A screen sharing tool"], ans:1, exp:"Virtual backgrounds are digital images/blur used for professionalism and privacy."},
+  {u:"Unit II", q:"Why is body language important in video conferencing?", opts:["It isn't visible", "It conveys attentiveness and enthusiasm", "It improves audio", "It reduces bandwidth"], ans:1, exp:"Nodding, smiling, and gestures visible on camera convey engagement and attentiveness."},
+  {u:"Unit II", q:"What should you avoid wearing on video calls?", opts:["Solid colors", "Busy patterns like stripes/checks", "Professional attire", "Neat clothing"], ans:1, exp:"Busy patterns can cause visual distortion on camera; solid professional colors are best."},
+
+  // Unit III MCQs
+  {u:"Unit III", q:"What is the primary purpose of Instagram?", opts:["Professional networking", "Visual content sharing (photos, Reels, Stories)", "Email communication", "Video conferencing"], ans:1, exp:"Instagram is a visual-first platform for photos, Reels, and Stories."},
+  {u:"Unit III", q:"What is a 'Story' on Instagram?", opts:["A permanent post", "A 24-hour disappearing post", "A long video", "A text blog"], ans:1, exp:"Stories are ephemeral and disappear after 24 hours."},
+  {u:"Unit III", q:"What does a hashtag (#) do?", opts:["Encrypts content", "Categorizes content for discoverability", "Deletes posts", "Creates a video"], ans:1, exp:"Hashtags categorize content and make it searchable in discover feeds."},
+  {u:"Unit III", q:"What is User-Generated Content (UGC)?", opts:["Content made by the brand", "Content created by customers/fans", "Paid ads", "AI-generated content"], ans:1, exp:"UGC is created by customers/fans about a brand, providing trusted social proof."},
+  {u:"Unit III", q:"What is an AI chatbot?", opts:["A human customer agent", "Software simulating human conversation via AI", "A type of email", "A social media filter"], ans:1, exp:"AI chatbots use NLP to simulate human conversation and automate tasks."},
+  {u:"Unit III", q:"Which is a limitation of AI chatbots?", opts:["24/7 availability", "Lack of empathy and risk of incorrect info", "Instant response", "Handles multiple queries"], ans:1, exp:"Chatbots lack emotional intelligence and may hallucinate or give incorrect information."},
+  {u:"Unit III", q:"What is a Call to Action (CTA)?", opts:["A prompt to take specific action", "A network protocol", "A type of video", "A hashtag"], ans:0, exp:"A CTA prompts the viewer to comment, shop, click, or share."},
+  {u:"Unit III", q:"What determines which content appears in social feeds?", opts:["The algorithm", "The user's font choice", "The email server", "The camera resolution"], ans:0, exp:"Social media algorithms decide content visibility based on engagement and relevance."},
+  {u:"Unit III", q:"What is influencer marketing?", opts:["Partnering with online personalities to promote products", "Sending spam emails", "Printing billboards", "Cold calling"], ans:0, exp:"Influencer marketing leverages the trust and reach of online personalities."},
+  {u:"Unit III", q:"What is a digital footprint?", opts:["The size of a computer", "The trail of data left by online activity", "A type of shoe", "A social media ad"], ans:1, exp:"Digital footprint is the trail of data left by online activity impacting reputation."},
+  {u:"Unit III", q:"What is virtual networking?", opts:["Building professional relationships online", "Meeting in person", "Sending letters", "Using a fax machine"], ans:0, exp:"Virtual networking involves building professional relationships via digital platforms."},
+  {u:"Unit III", q:"Which platform is purpose-built for professional networking?", opts:["Instagram", "LinkedIn", "WhatsApp", "TikTok"], ans:1, exp:"LinkedIn is designed specifically for career development and professional networking."},
+  {u:"Unit III", q:"What is a LinkedIn headline?", opts:["The first line of your resume", "Short text under your name representing your value proposition", "A company slogan", "A type of post"], ans:1, exp:"It's the short text under your name that should convey your professional value proposition."},
+  {u:"Unit III", q:"What is the purpose of a personalized connection request?", opts:["To send spam", "To establish a professional relationship with context", "To sell products", "To delete connections"], ans:1, exp:"Personalized notes explain why you want to connect, increasing acceptance rates."},
+  {u:"Unit III", q:"What is a 'cold message' on LinkedIn?", opts:["A message sent to a stranger", "A message sent in winter", "A reply to a post", "A company update"], ans:0, exp:"Cold messages are sent to people you don't know; they should be concise and respectful."},
+  {u:"Unit III", q:"What are LinkedIn recommendations?", opts:["Quick skill clicks", "Written testimonials from colleagues/clients", "Automated job alerts", "Sponsored ads"], ans:1, exp:"Recommendations are written testimonials validating your work and expertise."},
+  {u:"Unit III", q:"What are the '4 Cs' of professional networking?", opts:["Calls, Chats, Clicks, Codes", "Connections, Conversations, Consistency, Contribution", "Clients, Cash, Contracts, Companies", "Content, Clicks, Conversion, Cost"], ans:1, exp:"The 4 Cs are Connections, Conversations, Consistency, and Contribution."},
+  {u:"Unit III", q:"How should you follow up after a virtual networking event?", opts:["Ignore them", "Send a personalized thank-you within 24 hours", "Wait a month", "Send a group spam message"], ans:1, exp:"A personalized thank-you within 24 hours keeps the connection warm and memorable."},
+  {u:"Unit III", q:"What is an elevator pitch?", opts:["A song", "A 30-60 second summary of who you are and your value", "A long essay", "A type of email"], ans:1, exp:"An elevator pitch is a concise summary of your identity and value offered."},
+  {u:"Unit III", q:"What is the Alumni tool on LinkedIn used for?", opts:["Finding people from your university for networking", "Checking grades", "Donating money", "Applying for visas"], ans:0, exp:"It helps find alumni at target companies for warm connection requests."}
+];
+
+// State
+var currentTab = 'theory';
+var theoryUnit = 'all';
+var theorySearch = '';
+var showAllTheory = false;
+
+var mcqUnit = 'all';
+var mcqSearch = '';
+var mcqState = {}; // id -> {answered: bool, selected: int, correct: bool, checked: bool}
+
+// Initialize MCQ state
+mcqData.forEach(function(item, idx) {
+  mcqState[idx] = { answered: false, selected: null, correct: false, checked: false };
+});
+
+function switchTab(tab) {
+  currentTab = tab;
+  document.getElementById('tabTheory').classList.toggle('active', tab === 'theory');
+  document.getElementById('tabMcq').classList.toggle('active', tab === 'mcq');
+  document.getElementById('theorySection').classList.toggle('hidden', tab !== 'theory');
+  document.getElementById('mcqSection').classList.toggle('hidden', tab !== 'mcq');
+  if (tab === 'theory') renderTheory();
+  else renderMcq();
+}
+
+// ================= THEORY RENDER =================
+function renderTheory() {
+  var list = document.getElementById('theoryList');
+  list.innerHTML = '';
+  var filtered = theoryData.filter(function(item) {
+    var matchUnit = theoryUnit === 'all' || item.u === theoryUnit;
+    var matchSearch = item.q.toLowerCase().indexOf(theorySearch) !== -1 || item.a.toLowerCase().indexOf(theorySearch) !== -1;
+    return matchUnit && matchSearch;
+  });
+
+  document.getElementById('theoryStats').textContent = 'Showing ' + filtered.length + ' of ' + theoryData.length + ' theory questions';
+
+  if (filtered.length === 0) {
+    list.innerHTML = '<div class="card" style="text-align:center">No questions found.</div>';
+    return;
+  }
+
+  filtered.forEach(function(item, index) {
+    var card = document.createElement('div');
+    card.className = 'card';
+    var answerId = 't-ans-' + index;
+    card.innerHTML =
+      '<div class="badge">' + item.u + '</div>' +
+      '<div class="q">Q. ' + item.q + '</div>' +
+      '<button class="btn-toggle" onclick="toggleTheoryAns(\'' + answerId + '\', this)">Show Answer</button>' +
+      '<div class="a ' + (showAllTheory ? 'show' : '') + '" id="' + answerId + '"><strong>Answer:</strong> ' + item.a + '</div>';
+    if (showAllTheory) {
+      card.querySelector('.btn-toggle').textContent = 'Hide Answer';
+    }
+    list.appendChild(card);
+  });
+}
+
+function toggleTheoryAns(id, btn) {
+  var el = document.getElementById(id);
+  if (el.classList.contains('show')) {
+    el.classList.remove('show');
+    btn.textContent = 'Show Answer';
+  } else {
+    el.classList.add('show');
+    btn.textContent = 'Hide Answer';
+  }
+}
+
+// ================= MCQ RENDER =================
+function renderMcq() {
+  var list = document.getElementById('mcqList');
+  list.innerHTML = '';
+  var filtered = [];
+  mcqData.forEach(function(item, idx) {
+    var matchUnit = mcqUnit === 'all' || item.u === mcqUnit;
+    var matchSearch = item.q.toLowerCase().indexOf(mcqSearch) !== -1 ||
+                      item.opts.join(' ').toLowerCase().indexOf(mcqSearch) !== -1;
+    if (matchUnit && matchSearch) filtered.push({item: item, idx: idx});
+  });
+
+  var correctCount = 0;
+  var checkedCount = 0;
+  Object.keys(mcqState).forEach(function(k) {
+    if (mcqState[k].answered && mcqState[k].correct) correctCount++;
+    if (mcqState[k].checked) checkedCount++;
+  });
+
+  document.getElementById('mcqStats').textContent =
+    'Correct: ' + correctCount + ' / ' + mcqData.length + ' | Checklist Mastered: ' + checkedCount + ' / ' + mcqData.length;
+
+  if (filtered.length === 0) {
+    list.innerHTML = '<div class="card" style="text-align:center">No MCQs found.</div>';
+    return;
+  }
+
+  filtered.forEach(function(obj) {
+    var item = obj.item;
+    var idx = obj.idx;
+    var state = mcqState[idx];
+
+    var card = document.createElement('div');
+    card.className = 'card mcq-card' + (state.checked ? ' mastered-card' : '');
+
+    var checkHtml =
+      '<label class="mcq-check">' +
+        '<input type="checkbox" ' + (state.checked ? 'checked' : '') + ' onchange="toggleMcqCheck(' + idx + ', this.checked)">' +
+        'Mastered' +
+      '</label>';
+
+    var optsHtml = '';
+    item.opts.forEach(function(optText, optIdx) {
+      var cls = 'option';
+      if (state.answered) {
+        cls += ' disabled';
+        if (optIdx === item.ans) cls += ' correct';
+        else if (optIdx === state.selected) cls += ' wrong';
+      }
+      optsHtml += '<button class="' + cls + '" onclick="selectMcq(' + idx + ', ' + optIdx + ')">' +
+        String.fromCharCode(65 + optIdx) + '. ' + optText + '</button>';
+    });
+
+    card.innerHTML =
+      '<div class="mcq-header">' +
+        '<div><span class="badge">' + item.u + ' • MCQ ' + (idx + 1) + '</span>' +
+        '<div class="q">' + item.q + '</div></div>' +
+        checkHtml +
+      '</div>' +
+      '<div class="options">' + optsHtml + '</div>' +
+      '<div class="explanation ' + (state.answered ? 'show' : '') + '" id="mcq-exp-' + idx + '">' +
+        '<strong>Explanation:</strong> ' + item.exp +
+      '</div>';
+
+    list.appendChild(card);
+  });
+}
+
+function selectMcq(idx, optIdx) {
+  if (mcqState[idx].answered) return; // Already answered
+  mcqState[idx].answered = true;
+  mcqState[idx].selected = optIdx;
+  mcqState[idx].correct = (optIdx === mcqData[idx].ans);
+  renderMcq();
+}
+
+function toggleMcqCheck(idx, checked) {
+  mcqState[idx].checked = checked;
+  renderMcq();
+}
+
+function resetMcq() {
+  if (!confirm('Are you sure you want to reset all MCQ progress?')) return;
+  mcqData.forEach(function(item, idx) {
+    mcqState[idx] = { answered: false, selected: null, correct: false, checked: false };
+  });
+  renderMcq();
+}
+
+// ================= EVENT LISTENERS =================
+document.getElementById('theorySearch').addEventListener('input', function(e) {
+  theorySearch = e.target.value.toLowerCase();
+  renderTheory();
+});
+
+var theoryUnitBtns = document.querySelectorAll('.unit-theory-btn');
+for (var i = 0; i < theoryUnitBtns.length; i++) {
+  theoryUnitBtns[i].addEventListener('click', function(e) {
+    for (var j = 0; j < theoryUnitBtns.length; j++) theoryUnitBtns[j].classList.remove('active');
+    e.target.classList.add('active');
+    theoryUnit = e.target.getAttribute('data-unit');
+    renderTheory();
+  });
+}
+
+document.getElementById('showAllTheory').addEventListener('click', function(e) {
+  showAllTheory = !showAllTheory;
+  e.target.textContent = showAllTheory ? 'Hide All Answers' : 'Show All Answers';
+  renderTheory();
+});
+
+document.getElementById('mcqSearch').addEventListener('input', function(e) {
+  mcqSearch = e.target.value.toLowerCase();
+  renderMcq();
+});
+
+var mcqUnitBtns = document.querySelectorAll('.unit-mcq-btn');
+for (var k = 0; k < mcqUnitBtns.length; k++) {
+  mcqUnitBtns[k].addEventListener('click', function(e) {
+    for (var m = 0; m < mcqUnitBtns.length; m++) mcqUnitBtns[m].classList.remove('active');
+    e.target.classList.add('active');
+    mcqUnit = e.target.getAttribute('data-unit');
+    renderMcq();
+  });
+}
+
+document.getElementById('resetMcq').addEventListener('click', resetMcq);
+
+// Initial Render
+renderTheory();
+</script>
+</body>
+</html>
